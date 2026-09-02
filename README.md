@@ -1,13 +1,13 @@
-# 🦋 Lénafait — Dataset de reformulation pour enfants dyslexiques
+# 🦋 Lénataide — Dataset de reformulation pour enfants dyslexiques
 
 > **Aider Léna, c'est aider des milliers d'enfants.**
-> Ce dépôt collecte des paires de textes scolaires — la version originale difficile et la version simplifiée — pour entraîner l'IA de l'application **Lénafait**.
+> Ce dépôt collecte des paires de textes scolaires — la version originale difficile et la version simplifiée — pour entraîner l'IA de l'application **Lénataide**.
 
 ---
 
 ## 🎯 Pourquoi contribuer ?
 
-Chaque paire de textes que vous ajoutez aide à rendre l'IA de Lénafait **plus précise, plus rapide et plus adaptée** aux enfants dyslexiques de collège.
+Chaque paire de textes que vous ajoutez aide à rendre l'IA de Lénataide **plus précise, plus rapide et plus adaptée** aux enfants dyslexiques de collège.
 
 Que vous soyez :
 - 👩‍🏫 **Enseignant(e)** — vous avez des exemples de consignes reformulées
@@ -34,7 +34,7 @@ Que vous soyez :
 
 ### 📧 Méthode 2 — Par email
 
-Envoyez vos deux fichiers texte à : **lenafait.dataset@proton.me**
+Envoyez vos deux fichiers texte à : **lenataide.dataset@proton.me**
 - `original.txt` : la consigne telle qu'elle est dans le manuel
 - `simplifie.txt` : votre version reformulée pour un enfant dyslexique
 
@@ -74,7 +74,7 @@ dataset/
 
 | Matière | Contributions | Validées |
 |---|---|---|
-| Mathématiques | ![math](https://img.shields.io/badge/dynamic/json?url=https://raw.githubusercontent.com/lenafait/lenafait-dataset/main/stats.json&query=$.math&label=exemples&color=5B7FD4) | — |
+| Mathématiques | ![math](https://img.shields.io/badge/dynamic/json?url=https://raw.githubusercontent.com/lenataide/lenataide-dataset/main/stats.json&query=$.math&label=exemples&color=5B7FD4) | — |
 | Français | — | — |
 | Histoire-Géo | — | — |
 | SVT | — | — |
@@ -125,7 +125,7 @@ Pour qu'une contribution soit acceptée, la version simplifiée doit :
 ## 📜 Licence
 
 Les données de ce dépôt sont publiées sous licence **Creative Commons CC BY 4.0**.
-Vous pouvez les utiliser librement à condition de citer le projet Lénafait.
+Vous pouvez les utiliser librement à condition de citer le projet Lénataide.
 
 [![CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 
@@ -133,6 +133,6 @@ Vous pouvez les utiliser librement à condition de citer le projet Lénafait.
 
 ## 🔗 Liens
 
-- 🦋 [Application Lénafait](https://github.com/lenafait/lenafait) — le logiciel principal
+- 🦋 [Application Lénataide](https://github.com/lenataide/lenataide) — le logiciel principal
 - 💬 [Discussions](../../discussions) — posez vos questions
 - 🐛 [Issues](../../issues) — signalez un problème

@@ -130,7 +130,7 @@ if __name__ == "__main__":
         exit(0)
     
     # Dataset complet
-    save_jsonl(examples, "dataset/lenafait_dataset.jsonl")
+    save_jsonl(examples, "dataset/lenataide_dataset.jsonl")
     
     # Train/val splits
     stats = save_splits(examples)
@@ -140,6 +140,6 @@ if __name__ == "__main__":
     
     print("\n✅ Dataset prêt pour le fine-tuning !")
     print("📁 Fichiers générés :")
-    print("  - dataset/lenafait_dataset.jsonl  (dataset complet)")
+    print("  - dataset/lenataide_dataset.jsonl  (dataset complet)")
     print("  - dataset/train.jsonl             (90% pour l'entraînement)")
     print("  - dataset/validation.jsonl        (10% pour la validation)")

@@ -1,4 +1,4 @@
-# 🤝 Guide de contribution — Lénafait Dataset
+# 🤝 Guide de contribution — Lénataide Dataset
 
 Merci de contribuer ! Ce guide explique comment ajouter des paires de textes au dataset.
 
@@ -109,7 +109,7 @@ python scripts/rebuild_jsonl.py
 ## 📜 Licence des contributions
 
 En contribuant, vous acceptez que vos textes soient publiés sous **licence CC BY 4.0**.
-Cela permet à Lénafait (et à toute la communauté) d'utiliser ces données librement.
+Cela permet à Lénataide (et à toute la communauté) d'utiliser ces données librement.
 
 ---
 

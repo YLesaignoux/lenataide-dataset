@@ -47,7 +47,7 @@ def validate_file_pair(base: str) -> list[str]:
 
 
 def main():
-    print("🔍 Validation du dataset Lénafait...\n")
+    print("🔍 Validation du dataset Lénataide...\n")
     all_errors = []
     checked = 0
 
