@@ -1,4 +1,10 @@
-Résolvez le système d'équations suivant en utilisant la méthode de substitution, puis vérifiez vos résultats en substituant les valeurs obtenues dans chacune des équations initiales.
+Exercice 14 — Problème (Nombres décimaux — 6ème)
 
-  { 2x + 3y = 12
-  { x - y = 1
+Pour préparer le goûter d'anniversaire de son petit frère, Léo se rend au supermarché avec un billet de 20 euros.
+Il achète 3 paquets de gâteaux à 2,45 € l'unité, 4 bouteilles de jus de fruits à 1,60 € l'unité et un sachet de bonbons à 3,20 €.
+
+1. Calcule le prix total des achats de Léo.
+2. Léo aura-t-il assez d'argent avec son billet de 20 euros ? Justifie ta réponse.
+3. Si oui, quelle somme lui restera-t-il ?
+
+(Source : manuel Maths 6ème — style Lelivrescolaire.fr)

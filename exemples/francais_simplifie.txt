@@ -1,0 +1,36 @@
+Exercice 3 — Version adaptée pour Léna 🦋
+
+Lis ce texte sur un lion :
+"Le lion était jeune et superbe. Sa crinière avait la couleur du sable brûlé. Ses yeux d'or fixaient l'horizon."
+
+---
+
+Question 1 : Trouve les mots qui décrivent.
+
+Les mots qui décrivent s'appellent des adjectifs.
+Exemple : "jeune" décrit le lion.
+
+1. Lis le texte doucement.
+2. Entoure chaque mot qui décrit quelque chose.
+3. Pour chaque mot, écris : [mot] → décrit [quoi ?]
+
+---
+
+Question 2 : Fais un tableau.
+
+Dessine 2 colonnes :
+
+| Mots positifs 😊 | Mots négatifs 😟 |
+|---|---|
+| superbe, ... | (y en a-t-il ?) |
+
+Classe tes mots dans la bonne colonne.
+
+---
+
+Question 3 : Écris sur un animal.
+
+1. Choisis un animal que tu aimes.
+2. Écris 3 phrases qui le décrivent.
+3. Utilise au moins 4 mots qui décrivent (adjectifs).
+4. Exemple : "Mon chat est petit et gris. Ses yeux sont verts et brillants."

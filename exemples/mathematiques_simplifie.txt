@@ -1,8 +1,31 @@
-Résous ces deux équations ensemble.
+Exercice 14 — Version adaptée pour Léna 🦋
 
-1. Regarde la deuxième ligne : x - y = 1
-2. Écris : x = 1 + y
-3. Dans la première ligne, remplace x par (1 + y)
-4. Calcule pour trouver y
-5. Puis calcule x
-6. Vérifie : remets x et y dans les deux lignes
+Léo veut acheter des choses pour un anniversaire.
+Il a 20 euros en poche.
+
+Voici ce qu'il achète :
+  • 3 paquets de gâteaux → 2,45 € chacun
+  • 4 bouteilles de jus → 1,60 € chacune
+  • 1 sachet de bonbons → 3,20 €
+
+---
+
+Question 1 : Combien ça coûte en tout ?
+
+1. Calcule le prix des gâteaux : 3 × 2,45 = ?
+2. Calcule le prix des jus : 4 × 1,60 = ?
+3. Ajoute tout : résultat 1 + résultat 2 + 3,20 = ?
+
+---
+
+Question 2 : Léo a assez d'argent ?
+
+1. Compare ton total avec 20 €
+2. Écris : "Léo a assez" ou "Léo n'a pas assez"
+
+---
+
+Question 3 : Combien il lui reste ?
+
+1. Calcule : 20 − ton total = ?
+2. Écris la réponse en euros
