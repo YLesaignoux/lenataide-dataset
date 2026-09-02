@@ -1,0 +1,148 @@
+name: "🤖 Traitement automatique des contributions"
+
+on:
+  issues:
+    types: [opened, labeled]
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+
+jobs:
+  process_contribution:
+    name: Traiter la nouvelle contribution
+    if: contains(github.event.issue.labels.*.name, 'contribution')
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: ⬇️ Checkout du repo
+        uses: actions/checkout@v4
+
+      - name: 🐍 Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: 📦 Installer les dépendances
+        run: pip install PyGithub
+
+      - name: 🔄 Extraire et convertir la contribution
+        id: extract
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: python scripts/process_issue.py
+
+      - name: 📁 Créer les fichiers de la contribution
+        if: steps.extract.outputs.valid == 'true'
+        run: |
+          mkdir -p "dataset/${{ steps.extract.outputs.matiere }}"
+          echo "${{ steps.extract.outputs.original }}" > "dataset/${{ steps.extract.outputs.matiere }}/ex_${{ steps.extract.outputs.id }}_original.txt"
+          echo "${{ steps.extract.outputs.simplifie }}" > "dataset/${{ steps.extract.outputs.matiere }}/ex_${{ steps.extract.outputs.id }}_simplifie.txt"
+          echo '${{ steps.extract.outputs.meta }}' > "dataset/${{ steps.extract.outputs.matiere }}/ex_${{ steps.extract.outputs.id }}_meta.json"
+
+      - name: 📝 Mettre à jour le dataset JSONL
+        if: steps.extract.outputs.valid == 'true'
+        run: python scripts/rebuild_jsonl.py
+
+      - name: 📊 Mettre à jour les statistiques
+        if: steps.extract.outputs.valid == 'true'
+        run: python scripts/update_stats.py
+
+      - name: 🚀 Créer la Pull Request
+        if: steps.extract.outputs.valid == 'true'
+        uses: peter-evans/create-pull-request@v6
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          commit-message: "📝 Ajout contribution #${{ github.event.issue.number }} — ${{ steps.extract.outputs.matiere }}"
+          title: "📝 [Auto] Contribution #${{ github.event.issue.number }} — ${{ steps.extract.outputs.matiere }}"
+          body: |
+            ## Contribution automatique depuis Issue #${{ github.event.issue.number }}
+
+            **Matière :** ${{ steps.extract.outputs.matiere }}
+            **Niveau :** ${{ steps.extract.outputs.niveau }}
+            **Contributeur :** @${{ github.event.issue.user.login }}
+
+            ### Texte original
+            ```
+            ${{ steps.extract.outputs.original }}
+            ```
+
+            ### Texte simplifié
+            ```
+            ${{ steps.extract.outputs.simplifie }}
+            ```
+
+            ---
+            _Vérifiez que la simplification est correcte avant de merger._
+          branch: "contrib/issue-${{ github.event.issue.number }}"
+          labels: "à-merger"
+
+      - name: ✅ Commenter l'issue si succès
+        if: steps.extract.outputs.valid == 'true'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: `## 🦋 Merci pour votre contribution !
+
+            Votre texte a été reçu et traité automatiquement. Une Pull Request a été créée pour validation.
+
+            **Fichiers créés :**
+            - \`dataset/${{ steps.extract.outputs.matiere }}/ex_${{ steps.extract.outputs.id }}_original.txt\`
+            - \`dataset/${{ steps.extract.outputs.matiere }}/ex_${{ steps.extract.outputs.id }}_simplifie.txt\`
+
+            Un mainteneur va vérifier et valider votre contribution. 🎉
+
+            > Chaque contribution aide des enfants dyslexiques — merci !`
+            })
+
+      - name: ❌ Commenter l'issue si erreur
+        if: steps.extract.outputs.valid == 'false'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: `## ⚠️ Problème avec votre contribution
+
+            Nous n'avons pas pu traiter votre contribution automatiquement.
+            **Raison :** ${{ steps.extract.outputs.error }}
+
+            Pouvez-vous vérifier que vous avez bien rempli :
+            - ✅ Le texte original (consigne difficile)
+            - ✅ Le texte simplifié
+            - ✅ La matière scolaire
+
+            N'hésitez pas à modifier votre issue ou à nous contacter.`
+            })
+            github.rest.issues.addLabels({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              labels: ['erreur-format']
+            })
+
+  validate_pr:
+    name: Valider une Pull Request manuelle
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: 🔍 Valider le format des fichiers
+        run: python scripts/validate_dataset.py
+
+      - name: 📊 Vérifier la qualité de la simplification
+        run: python scripts/check_quality.py
