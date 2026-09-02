@@ -1,0 +1,8 @@
+Résous ces deux équations ensemble.
+
+1. Regarde la deuxième ligne : x - y = 1
+2. Écris : x = 1 + y
+3. Dans la première ligne, remplace x par (1 + y)
+4. Calcule pour trouver y
+5. Puis calcule x
+6. Vérifie : remets x et y dans les deux lignes

@@ -1,0 +1,140 @@
+name: "📝 Nouvelle contribution — texte simplifié"
+description: "Soumettre un texte original et sa version simplifiée pour les enfants dyslexiques"
+title: "[CONTRIB] "
+labels: ["contribution", "à-valider"]
+assignees: []
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## 🦋 Merci de contribuer à Lénafait !
+        Remplissez ce formulaire pour ajouter votre paire de textes au dataset.
+        **Pas besoin d'être développeur — c'est fait pour tout le monde !**
+
+  - type: dropdown
+    id: matiere
+    attributes:
+      label: 📚 Matière scolaire
+      description: Dans quelle matière se trouve cet exercice ?
+      options:
+        - Mathématiques
+        - Français (langue et littérature)
+        - Histoire-Géographie
+        - SVT (Sciences de la Vie et de la Terre)
+        - Physique-Chimie
+        - Anglais
+        - Espagnol
+        - Biologie-Écologie
+        - Technologie
+        - Arts plastiques
+        - Éducation musicale
+        - Autre
+    validations:
+      required: true
+
+  - type: dropdown
+    id: niveau
+    attributes:
+      label: 🎓 Niveau scolaire
+      description: Pour quel niveau de collège ?
+      options:
+        - 6ème
+        - 5ème
+        - 4ème
+        - 3ème
+        - Tous niveaux collège
+        - CM1 / CM2 (primaire)
+    validations:
+      required: true
+
+  - type: textarea
+    id: texte_original
+    attributes:
+      label: 📄 Texte original (consigne difficile)
+      description: Copiez-collez la consigne telle qu'elle apparaît dans le manuel ou la feuille d'exercice.
+      placeholder: |
+        Exemple :
+        "Résolvez le système d'équations suivant en utilisant la méthode de substitution, puis vérifiez vos résultats en substituant les valeurs obtenues dans chacune des équations initiales."
+    validations:
+      required: true
+
+  - type: textarea
+    id: texte_simplifie
+    attributes:
+      label: ✏️ Texte simplifié (version pour enfant dyslexique)
+      description: |
+        Votre version reformulée. Conseils :
+        - Phrases très courtes (max 10 mots)
+        - Numérotez les étapes (1. 2. 3.)
+        - Mots simples et directs
+        - Gardez le même sens !
+      placeholder: |
+        Exemple :
+        "Résous ces deux équations.
+        1. Choisis une lettre dans la première équation.
+        2. Remplace-la dans la deuxième équation.
+        3. Calcule la réponse.
+        4. Vérifie ta réponse dans les deux équations."
+    validations:
+      required: true
+
+  - type: textarea
+    id: mots_cles
+    attributes:
+      label: 🔑 Mots-clés importants (optionnel)
+      description: Quels mots faut-il surligner dans la version simplifiée ? (séparés par des virgules)
+      placeholder: "équations, calculer, vérifier"
+    validations:
+      required: false
+
+  - type: dropdown
+    id: type_reponse
+    attributes:
+      label: 📝 Type de réponse attendue
+      description: Que doit faire l'enfant pour répondre ?
+      options:
+        - Calcul numérique
+        - Texte court (1-2 phrases)
+        - Texte long (paragraphe)
+        - Schéma ou dessin
+        - Tableau à compléter
+        - Questions à choix multiples
+        - Vrai / Faux
+        - Autre
+    validations:
+      required: true
+
+  - type: input
+    id: source
+    attributes:
+      label: 📖 Source (optionnel)
+      description: Manuel, édition, page — pour aider les autres à trouver des exemples similaires.
+      placeholder: "Manuel Maths 5ème, Édition Nathan 2024, p.47"
+    validations:
+      required: false
+
+  - type: dropdown
+    id: profil_contributeur
+    attributes:
+      label: 👤 Votre profil
+      description: Qui êtes-vous ? (anonyme, juste pour les statistiques)
+      options:
+        - Enseignant(e)
+        - Parent
+        - Orthophoniste / Ergothérapeute
+        - Étudiant(e) en formation
+        - Élève
+        - Autre
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: accord
+    attributes:
+      label: ✅ Accord de contribution
+      options:
+        - label: "J'accepte que cette contribution soit publiée sous licence CC BY 4.0 et utilisée pour entraîner l'IA de Lénafait."
+          required: true
+        - label: "Le texte original est une consigne scolaire générique (pas de données personnelles d'élèves)."
+          required: true

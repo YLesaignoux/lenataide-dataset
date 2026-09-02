@@ -1,0 +1,30 @@
+name: "🐛 Corriger une contribution existante"
+description: "Signaler une erreur ou améliorer une contribution déjà acceptée"
+title: "[CORRECTION] "
+labels: ["correction"]
+
+body:
+  - type: input
+    id: fichier
+    attributes:
+      label: Fichier à corriger
+      description: Nom du fichier dans le dataset (ex. mathematiques/ex_001)
+      placeholder: "mathematiques/ex_042"
+    validations:
+      required: true
+
+  - type: textarea
+    id: probleme
+    attributes:
+      label: Quel est le problème ?
+      placeholder: "La simplification est trop difficile / Le sens est incorrect / ..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: correction
+    attributes:
+      label: Votre version corrigée (optionnel)
+      placeholder: "Voici une meilleure formulation..."
+    validations:
+      required: false
