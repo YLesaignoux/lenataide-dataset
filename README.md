@@ -108,14 +108,17 @@ Pour qu'une contribution soit acceptée, la version simplifiée doit :
 ## 📖 Exemple
 
 **Original :**
-> Résolvez le système d'équations suivant en utilisant la méthode de substitution, puis vérifiez vos résultats en substituant les valeurs obtenues dans chacune des équations.
+> Léo se rend au supermarché avec 20 euros. Il achète 3 paquets de gâteaux à 2,45 € l'unité, 4 bouteilles de jus à 1,60 € l'unité et un sachet de bonbons à 3,20 €.
+> 1. Calcule le prix total. 2. Léo aura-t-il assez ? Justifie. 3. Quelle somme lui restera-t-il ?
 
 **Simplifié :**
-> **Résous ces deux équations.**
-> 1. Isole une lettre dans la première équation.
-> 2. Remplace cette lettre dans la deuxième équation.
-> 3. Calcule la réponse.
-> 4. Vérifie : remets ta réponse dans les deux équations.
+> Léo a 20 €. Il achète des choses pour un anniversaire.
+>
+> **Question 1 : Combien coûtent ces achats ?**
+> 1. Pose l'opération : 3 × 2,45 = ?
+> 2. Pose l'opération : 4 × 1,60 = ?
+> 3. Additionne tous les prix.
+> *(L'application affichera automatiquement une grille pour aider l'enfant à poser ses opérations)*
 
 ---
 

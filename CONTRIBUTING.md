@@ -76,6 +76,7 @@ ex_{ID}_meta.json       ← Métadonnées
 - ✅ Utiliser des **phrases courtes** (maximum 10 mots chacune)
 - ✅ **Numéroter les étapes** clairement (1. 2. 3.)
 - ✅ Utiliser des **verbes d'action simples** (calcule, lis, écris, trouve...)
+- ✅ **Astuce Maths** : Utilisez des termes comme *"Pose l'opération"* ou *"Pose l'addition"*. Le logiciel affichera automatiquement une grille d'alignement pour aider l'enfant à calculer.
 - ✅ Conserver le **sens exact** de la consigne originale
 - ✅ Être compréhensible par un enfant de **7 à 14 ans**
 
