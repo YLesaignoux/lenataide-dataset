@@ -16,9 +16,12 @@ def extract_field(body: str, field_name: str) -> str:
     """Extrait la valeur d'un champ du formulaire GitHub Issue."""
     # Format GitHub Issue template : ### Champ\n\nValeur
     pattern = rf"### {re.escape(field_name)}\n\n(.*?)(?=\n### |\Z)"
+    body = body.replace("\r\n", "\n")
     match = re.search(pattern, body, re.DOTALL | re.IGNORECASE)
     if match:
-        return match.group(1).strip()
+        value = match.group(1).strip()
+        # GitHub écrit "_No response_" pour un champ facultatif laissé vide
+        return "" if value == "_No response_" else value
     return ""
 
 
@@ -60,6 +63,14 @@ def check_quality(original: str, simplifie: str) -> tuple[bool, str]:
     return True, "OK"
 
 
+def set_output(name: str, value: str):
+    """Transmet une valeur au workflow. Ne jamais y mettre de texte saisi par un contributeur."""
+    path = os.environ.get("GITHUB_OUTPUT")
+    if path:
+        with open(path, "a", encoding="utf-8") as f:
+            f.write(f"{name}={value}\n")
+
+
 def main():
     token = os.environ.get("GITHUB_TOKEN")
     issue_number = int(os.environ.get("ISSUE_NUMBER", 0))
@@ -73,23 +84,23 @@ def main():
     # Extraction des champs du formulaire
     matiere_label = extract_field(body, "📚 Matière scolaire")
     niveau = extract_field(body, "🎓 Niveau scolaire")
-    original = extract_field(body, "📄 Texte original \\(consigne difficile\\)")
-    simplifie = extract_field(body, "✏️ Texte simplifié \\(version pour enfant dyslexique\\)")
-    mots_cles_raw = extract_field(body, "🔑 Mots-clés importants \\(optionnel\\)")
+    original = extract_field(body, "📄 Texte original (consigne difficile)")
+    simplifie = extract_field(body, "✏️ Texte simplifié (version pour enfant dyslexique)")
+    mots_cles_raw = extract_field(body, "🔑 Mots-clés importants (optionnel)")
     type_reponse = extract_field(body, "📝 Type de réponse attendue")
-    source = extract_field(body, "📖 Source \\(optionnel\\)")
+    source = extract_field(body, "📖 Source (optionnel)")
     profil = extract_field(body, "👤 Votre profil")
 
     # Validation
     if not original or not simplifie or not matiere_label:
-        print("::set-output name=valid::false")
-        print("::set-output name=error::Champs obligatoires manquants (original, simplifié ou matière)")
+        set_output("valid", "false")
+        set_output("error", "Champs obligatoires manquants (original, simplifié ou matière)")
         return
 
     valid, error_msg = check_quality(original, simplifie)
     if not valid:
-        print("::set-output name=valid::false")
-        print(f"::set-output name=error::{error_msg}")
+        set_output("valid", "false")
+        set_output("error", error_msg)
         return
 
     # Traitement
@@ -113,21 +124,7 @@ def main():
         "valide": True,
     }
 
-    # Outputs pour le workflow GitHub Actions
-    # Nettoyage pour les outputs (échapper les caractères spéciaux)
-    original_clean = original.replace("\n", "\\n").replace('"', '\\"')
-    simplifie_clean = simplifie.replace("\n", "\\n").replace('"', '\\"')
-    meta_json = json.dumps(meta, ensure_ascii=False)
-
-    print("::set-output name=valid::true")
-    print(f"::set-output name=matiere::{matiere}")
-    print(f"::set-output name=niveau::{niveau}")
-    print(f"::set-output name=id::{contribution_id}")
-    print(f"::set-output name=original::{original_clean}")
-    print(f"::set-output name=simplifie::{simplifie_clean}")
-    print(f"::set-output name=meta::{meta_json}")
-
-    # Écriture directe des fichiers (si exécuté localement)
+    # Écriture des fichiers (le texte ne passe jamais par le shell)
     output_dir = f"dataset/{matiere}"
     os.makedirs(output_dir, exist_ok=True)
 
@@ -139,6 +136,11 @@ def main():
 
     with open(f"{output_dir}/ex_{contribution_id}_meta.json", "w", encoding="utf-8") as f:
         json.dump(meta, f, ensure_ascii=False, indent=2)
+
+    # Uniquement des valeurs produites par le script
+    set_output("valid", "true")
+    set_output("matiere", matiere)
+    set_output("id", contribution_id)
 
     print(f"✅ Contribution traitée : {output_dir}/ex_{contribution_id}_*")
 
