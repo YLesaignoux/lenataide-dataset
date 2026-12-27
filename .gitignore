@@ -1,0 +1,4 @@
+# Données privées : ne jamais publier
+imports/
+bert/
+__pycache__/
