@@ -136,3 +136,11 @@ Vous pouvez les utiliser librement à condition de citer le projet Lénataide.
 - 🦋 [Application Lénataide](https://github.com/lenataide/lenataide) — le logiciel principal
 - 💬 [Discussions](../../discussions) — posez vos questions
 - 🐛 [Issues](../../issues) — signalez un problème
+
+---
+
+## ✏️ Phrases d'enfants dys et corrections
+
+Choisissez **[✏️ Phrase d'enfant dys et sa correction](../../issues/new/choose)**. Ce formulaire est public et réservé aux adultes, avec l'accord des parents et de l'enfant.
+
+Les paires acceptées sont rangées dans `phrases/`. Pour créer le fichier d'entraînement : `python3 scripts/rebuild_phrases.py`
