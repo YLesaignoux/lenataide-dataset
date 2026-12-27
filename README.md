@@ -141,6 +141,6 @@ Vous pouvez les utiliser librement à condition de citer le projet Lénataide.
 
 ## ✏️ Phrases d'enfants dys et corrections
 
-Choisissez **[✏️ Phrase d'enfant dys et sa correction](../../issues/new/choose)**. Ce formulaire est public et réservé aux adultes, avec l'accord des parents et de l'enfant.
+Ces phrases ne sont **jamais publiées ici** : n'en mettez pas dans les issues. Elles sont collectées par un formulaire privé.
 
-Les paires acceptées sont rangées dans `phrases/`. Vos exports CSV privés vont dans `imports/` (jamais envoyé sur GitHub). Double-cliquez sur `preparer.command` (ou lancez `python3 scripts/preparer_bert.py`) : les fichiers d'entraînement sont créés dans `bert/`.
+Placez l'export CSV dans `imports/`, puis double-cliquez sur `preparer.command` (ou lancez `python3 scripts/preparer_bert.py`) : les fichiers d'entraînement sont créés dans `bert/`. Rien de tout cela n'est envoyé sur GitHub.
