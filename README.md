@@ -143,4 +143,4 @@ Vous pouvez les utiliser librement à condition de citer le projet Lénataide.
 
 Choisissez **[✏️ Phrase d'enfant dys et sa correction](../../issues/new/choose)**. Ce formulaire est public et réservé aux adultes, avec l'accord des parents et de l'enfant.
 
-Les paires acceptées sont rangées dans `phrases/`. Pour créer le fichier d'entraînement : `python3 scripts/rebuild_phrases.py`
+Les paires acceptées sont rangées dans `phrases/`. Vos exports CSV privés vont dans `imports/` (jamais envoyé sur GitHub). Double-cliquez sur `preparer.command` (ou lancez `python3 scripts/preparer_bert.py`) : les fichiers d'entraînement sont créés dans `bert/`.
